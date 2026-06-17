@@ -1,0 +1,138 @@
+:root {
+  --bg: #0f172a;
+  --panel: #1e293b;
+  --grid-line: #334155;
+  --cell: #1e293b;
+  --cell-hover: #334155;
+  --miss: #64748b;
+  --hit: #f97316;
+  --sunk: #b91c1c;
+  --text: #e2e8f0;
+  --accent: #38bdf8;
+  --good: #10b981;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+button {
+  font: inherit;
+  background: var(--accent);
+  color: #0f172a;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+}
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+button.secondary { background: var(--panel); color: var(--text); border: 1px solid var(--grid-line); }
+
+select, input[type="number"] {
+  font: inherit;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--grid-line);
+  padding: 0.35rem 0.5rem;
+  border-radius: 4px;
+}
+
+.app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 1.5rem;
+}
+@media (max-width: 800px) {
+  .app { grid-template-columns: 1fr; }
+}
+
+h1 { margin: 0 0 0.5rem; font-size: 1.6rem; }
+h2 { margin: 0 0 0.75rem; font-size: 1.1rem; color: var(--accent); }
+
+.panel {
+  background: var(--panel);
+  border-radius: 6px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+.controls label { display: flex; gap: 0.35rem; align-items: center; font-size: 0.9rem; }
+
+/* Classic Windows Minesweeper board */
+.board {
+  display: grid;
+  gap: 0;
+  background: #c0c0c0;
+  padding: 0;
+  width: fit-content;
+  user-select: none;
+  /* sunken outer frame */
+  border: 3px solid;
+  border-color: #7b7b7b #ffffff #ffffff #7b7b7b;
+}
+
+.cell {
+  width: 36px;
+  height: 36px;
+  background: #c0c0c0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 20px;
+  line-height: 1;
+  /* raised bevel for an unclicked tile */
+  border: 3px solid;
+  border-color: #ffffff #7b7b7b #7b7b7b #ffffff;
+}
+.cell:hover:not(.shot) { background: #b8b8b8; }
+
+/* revealed tiles go flat with a thin inset gridline */
+.cell.shot {
+  cursor: default;
+  border: 1px solid #9e9e9e;
+}
+.cell.miss { background: #c0c0c0; }
+.cell.hit { background: #c0c0c0; }
+/* the detonated mine — classic red cell */
+.cell.sunk { background: #ff0000; }
+
+.status {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.95rem;
+}
+.status strong { color: var(--accent); }
+
+.toast {
+  background: var(--good);
+  color: #0f172a;
+  padding: 0.5rem 0.75rem;
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+.toast.win { background: var(--accent); }
+
+.leaderboard table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+.leaderboard th, .leaderboard td { padding: 0.35rem 0.5rem; text-align: left; border-bottom: 1px solid var(--grid-line); }
+.leaderboard th { color: var(--accent); font-weight: 600; }
+.muted { color: #94a3b8; font-size: 0.85rem; }
+.error { color: #fca5a5; font-size: 0.9rem; margin-top: 0.5rem; }

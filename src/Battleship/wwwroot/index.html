@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Battleship</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <main>
+      <h1>Battleship</h1>
+
+      <div class="panel controls">
+        <label>
+          Board size
+          <select id="boardSize">
+            <option value="8">8×8</option>
+            <option value="10" selected>10×10</option>
+            <option value="12">12×12</option>
+          </select>
+        </label>
+        <label>
+          <input type="checkbox" id="noAdjacency" />
+          No adjacency
+        </label>
+        <button id="newGame">New game</button>
+      </div>
+
+      <div class="panel">
+        <div class="status">
+          <span>Shots: <strong id="shotsFired">0</strong></span>
+          <span>Ships left: <strong id="shipsRemaining">0</strong></span>
+          <span id="sunkWrap" hidden>Sunk: <strong id="sunkShips"></strong></span>
+        </div>
+        <div id="toast" class="toast" hidden></div>
+        <div id="error" class="error" hidden></div>
+        <div id="board" class="board"></div>
+      </div>
+    </main>
+
+    <aside>
+      <div class="panel leaderboard">
+        <h2>Leaderboard</h2>
+        <div id="lbLoading" class="muted" hidden>Loading…</div>
+        <div id="lbEmpty" class="muted" hidden>No completed games yet.</div>
+        <table id="lbTable" hidden>
+          <thead>
+            <tr><th>#</th><th>Shots</th><th>Board</th><th>Time</th></tr>
+          </thead>
+          <tbody id="lbBody"></tbody>
+        </table>
+      </div>
+    </aside>
+  </div>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
